@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleBot</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="intro"><canvas id="bubble-canvas"></canvas></div>
+
+<div id="auth-screen">
+  <canvas id="auth-ocean-canvas"></canvas>
+  <div class="auth-panel">
+    <div class="auth-logo">StyleBot</div>
+    <div class="auth-sub">AI OUTFIT BUILDER</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab('login')">Sign In</button>
+      <button class="auth-tab" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+    <input class="auth-input" id="auth-username" type="text" placeholder="Username" autocomplete="username" />
+    <input class="auth-input" id="auth-password" type="password" placeholder="Password" autocomplete="current-password" />
+    <div class="auth-msg" id="auth-msg"></div>
+    <button class="auth-btn" id="auth-submit" onclick="handleAuth()">Sign In</button>
+  </div>
+</div>
+
+<canvas id="ocean-canvas"></canvas>
+
+<div id="app">
+  <div id="app-inner">
+    <div id="main-col">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.2rem;">
+        <div style="flex:1;"></div>
+        <div style="flex:1;text-align:center;"><h1>StyleBot</h1><p class="subtitle">AI OUTFIT BUILDER</p></div>
+        <div style="flex:1;display:flex;justify-content:flex-end;">
+          <div class="user-badge">
+            <span id="username-display">—</span>
+            <button class="logout-btn" onclick="handleLogout()">sign out</button>
+          </div>
+        </div>
+      </div>
+      <div class="upload-row">
+        <div class="upload-col">
+          <h3>TOPS (<span id="count-tops">0</span>)</h3>
+          <label class="upload-btn">+ Upload<input type="file" accept="image/*" style="display:none" onchange="handleUpload(event,'tops')"></label>
+        </div>
+        <div class="upload-col">
+          <h3>BOTTOMS (<span id="count-bottoms">0</span>)</h3>
+          <label class="upload-btn">+ Upload<input type="file" accept="image/*" style="display:none" onchange="handleUpload(event,'bottoms')"></label>
+        </div>
+        <div class="upload-col">
+          <h3>SHOES (<span id="count-shoes">0</span>)</h3>
+          <label class="upload-btn">+ Upload<input type="file" accept="image/*" style="display:none" onchange="handleUpload(event,'shoes')"></label>
+        </div>
+      </div>
+      <div class="carousel-section">
+        <div class="carousel-row">
+          <button class="arrow-btn" onclick="cycleItem('tops',-1)"><canvas id="ac-tops-l" width="52" height="52"></canvas></button>
+          <div id="display-tops" class="item-display"><span>NO TOPS</span></div>
+          <button class="arrow-btn" onclick="cycleItem('tops',1)"><canvas id="ac-tops-r" width="52" height="52"></canvas></button>
+        </div>
+        <div class="carousel-row">
+          <button class="arrow-btn" onclick="cycleItem('bottoms',-1)"><canvas id="ac-bottoms-l" width="52" height="52"></canvas></button>
+          <div id="display-bottoms" class="item-display"><span>NO BOTTOMS</span></div>
+          <button class="arrow-btn" onclick="cycleItem('bottoms',1)"><canvas id="ac-bottoms-r" width="52" height="52"></canvas></button>
+        </div>
+        <div class="carousel-row">
+          <button class="arrow-btn" onclick="cycleItem('shoes',-1)"><canvas id="ac-shoes-l" width="52" height="52"></canvas></button>
+          <div id="display-shoes" class="item-display"><span>NO SHOES</span></div>
+          <button class="arrow-btn" onclick="cycleItem('shoes',1)"><canvas id="ac-shoes-r" width="52" height="52"></canvas></button>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="style-input-wrap">
+          <label class="style-label">DESCRIBE YOUR STYLE VIBE</label>
+          <textarea class="style-input" id="style-prompt" rows="2" placeholder="e.g. alternative streetwear for a concert, soft and simple for date night, minimal and cozy for winter"></textarea>
+        </div>
+        <div class="btn-row">
+          <button id="randomize-btn" onclick="handleRandomize()">⟳ Randomize</button>
+          <button id="analyze-btn" onclick="handleAnalyze()">Analyze Fit</button>
+        </div>
+      </div>
+    </div>
+    <div id="result-panel">
+      <div class="result-inner" id="result-inner"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/closet.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ocean.js"></script>
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
